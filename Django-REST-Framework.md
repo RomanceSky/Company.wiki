@@ -1,0 +1,1 @@
+1、扩展了Django中现有的类，如RequestFactory类
