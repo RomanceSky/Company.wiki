@@ -12,6 +12,10 @@ QodCore:
 
 复制粘贴到Postman中
 
+如果token失效，可以重新登录获取
+
+cookie里是用来保存的，但是请求的时候header要带上token
+
 同时QodCore中要添加认证:
 ```
 
