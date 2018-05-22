@@ -57,6 +57,7 @@ https://blog.csdn.net/foryouslgme/article/details/51536882
 原因
 
 `def get_multisubject_questions(self):`
+
     `return self.number + '1' + self.title + '2' + self.description`
 
 number是数值类型，title和deacription是字符串类型，使用“+”符号连接会报错
