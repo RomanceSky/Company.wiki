@@ -74,3 +74,4 @@ self.assertEqual(response.status_code, 200)
 
 执行后出现404 != 200
 ```
+注意：测试的时候项目要跑起来
