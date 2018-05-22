@@ -1,6 +1,8 @@
 # 针对ViewSet的测试
 
-https://realpython.com/test-driven-development-of-a-django-restful-api/#database-and-model-setup这篇是以APIView为主
+https://realpython.com/test-driven-development-of-a-django-restful-api/#database-and-model-setup
+
+这篇是以APIView为主
 
 但是需要测试的是ViewSet,问题主要在于使用reverse()方法获取url总是不行。
 
