@@ -1,7 +1,40 @@
-视图
+
+# token的创建
+```
+from knox.models import AuthToken
+
+class UserLoginView(GenericAPIView):
+    serializer_class = UserSerializer
+    authentication_classes = (SWPAuth,)
+    permission_classes = (IsAuthenticated,)
+
+    def post(self, request):
+        """User login with username and password."""
+        token = AuthToken.objects.create(request.user)
+        return Response({
+            'user': UserProfileSerializer(request.user).data,
+            'token': token,
+            'expired_at': datetime.datetime.now() + datetime.timedelta(hours=10)
+        })
+
+
+class UserLogoutView(GenericAPIView):
+    authentication_classes = (
+        TokenAuthentication,
+    )
+    permission_classes = (
+        permissions.IsAuthenticated,
+    )
+
+    def post(self, request):
+        AuthToken.objects.filter(user=request.user).update(expires=datetime.datetime.now())
+        return Response(status=status.HTTP_200_OK)
+```
+
+# 视图
+
 views.py:
-
-
+```
 class MultiSubjectViewSet(DefaultsMixin):
     queryset = MultiSubject.objects.all()
     serializer_class = MultiSubjectSerializer
@@ -19,7 +52,7 @@ class MultiSubjectViewSet(DefaultsMixin):
         filter(course=course, admission_status__gte=CourseAdmission.ADMITTED,
         student=user)
 
-        if course_admission.exists():
+        if not course_admission.exists():
             try:
                 part_id = kwargs.get('part_id')
                 number = request.query_params.get('number')
@@ -38,8 +71,11 @@ class MultiSubjectViewSet(DefaultsMixin):
 
     def retrieve(self, request, *args, **kwargs):
         return super(MultiSubjectViewSet, self).retrieve(request, *args, **kwargs)
+```
 
-测试单个数据的获取
+# 测试单个数据的获取
+
+```
 from rest_framework.test import APITestCase
 from django.urls import reverse
 from knox.models import AuthToken
@@ -80,7 +116,14 @@ class GetAllMultiSubjectTest(APITestCase):
         # get API response
         print(self.part.id)
         print(self.headers)
+        # response = self.client.get(reverse('courses:part_multi-list', args=(self.part.id, )), headers=self.headers)
+        # 此处不需要添加header，原因是  
+        # self.token = AuthToken.objects.create(self.user)
+        # self.headers = self.client.credentials(HTTP_AUTHORIZATION='Token ' + self.token)
+        # 已经验证过了
+
         response = self.client.get(reverse('courses:part_multi-list', args=(self.part.id, )), headers=self.headers)
+
 
         # get data form db
         print(response)
@@ -88,3 +131,4 @@ class GetAllMultiSubjectTest(APITestCase):
         serializer = MultiSubjectSerializer(multi, many=True)
         self.assertEqual(response.data, serializer.data)
         self.assertEqual(response.status_code, status.HTTP_200_OK)
+```
