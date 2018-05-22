@@ -47,3 +47,16 @@ class MultiSubjectTest(TestCase):
 1、如何测试模型中与他关联的表的数据的获取，如测试获取多选题的信息以及相应的选项信息
 
 2、每次测试执行python manage.py test都要重新查询数据库，有没有更好的查询方法
+
+
+问题
+
+1、TypeError: unsupported operand type(s) for +: 'int' and 'str'
+
+https://blog.csdn.net/foryouslgme/article/details/51536882
+原因
+
+`def get_multisubject_questions(self):`
+    `return self.number + '1' + self.title + '2' + self.description`
+
+number是数值类型，title和deacription是字符串类型，使用“+”符号连接会报错
