@@ -1,4 +1,12 @@
 模型测试：
+一、MultiSubject模型测试获取数据
+MultiSubject模型类中添加:
+```
+# test: get the data
+def get_multisubject_questions(self):
+    return '1' + self.title + '2' + self.description
+```
+test_models.py:
 ```
 from django.test import TestCase
 
@@ -30,3 +38,5 @@ class MultiSubjectTest(TestCase):
             title_multi_subject.get_multisubject_questions(), "1多选题2彩虹有哪几种颜色?"
         )
 ```
+结果：
+200 测试成功
