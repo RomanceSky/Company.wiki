@@ -21,6 +21,9 @@ parser_classes = (FileUploadParser,)
 没有设置的情况:
 1、提示没有renderer
 
+Content-Type: 
+
+[No renderers were found]
 Render设置为JSONRenderer后创建数据成功的显示方式:
 
 [jsonrender](https://note.youdao.com/yws/res/31935/WEBRESOURCE43e5ebbd8758de72648ea64c2cbc86e1)
