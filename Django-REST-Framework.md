@@ -4,6 +4,21 @@
 
 [认证流程](https://note.youdao.com/yws/res/31910/WEBRESOURCEfb106276cac6013c984cd1ba319baf95)
 
+认证的第三方库
+
+# Djoser
+
+Djoser库提供了一组视图来处理基本操作，如注册、登录、注销、密码重置和帐户激活。该包使用自定义用户模型，并使用基于令牌的身份验证。
+
+这是一个准备使用Django认证系统的REST实现。
+
+# django-rest-knox
+
+Django-rest-knox库提供的模型和视图以一种更安全、更可扩展的方式来处理基于令牌的身份验证，而不是内置的TokenAuthentication方案——考虑到单页应用程序和移动客户端。
+
+它提供每个客户端令牌，并在提供其他身份验证(通常是基本身份验证)时生成它们，以便删除令牌(提供服务器强制退出)和删除所有令牌(注销用户登录的所有客户端)。
+
+
 1、扩展了Django中现有的类，如RequestFactory类
 
 # 通用视图
