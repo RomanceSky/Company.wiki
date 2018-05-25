@@ -27,3 +27,13 @@ Content-Type:
 Render设置为JSONRenderer后创建数据成功的显示方式:
 
 [jsonrender](https://note.youdao.com/yws/res/31935/WEBRESOURCE43e5ebbd8758de72648ea64c2cbc86e1)
+
+同时使用这两个渲染器的效果
+
+REST_FRAMEWORK = {
+    'DEFAULT_RENDERER_CLASSES':(
+         'rest_framework.renderers.JSONRenderer',
+         'rest_framework.renderers.BrowsableAPIRenderer',
+    ),
+
+[通常显示](https://note.youdao.com/yws/res/31937/WEBRESOURCE30c1f9e59a42e47e85719f722ac129b0)
