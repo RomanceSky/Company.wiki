@@ -8,3 +8,9 @@ Parser
 使用JSONParser后的显示方式
 
 [my_test](https://note.youdao.com/yws/res/31927/WEBRESOURCE0f4ce34f6be8f936090610ffb668afed)
+
+同与MultiPartParser同时使用的效果
+[FORMParser](https://note.youdao.com/yws/res/31929/WEBRESOURCE8ae79dac4545b835176939918e42f6ab)
+
+parser_classes = (FileUploadParser,)
+[FileUploadParser](https://note.youdao.com/yws/res/31931/WEBRESOURCEe893386782fac1b3c8d4b200962d8efd)
