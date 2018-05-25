@@ -1,3 +1,9 @@
+# Authentication
+
+[认证方式](https://note.youdao.com/yws/res/31907/WEBRESOURCE17a304c5a673281b403abe16db93689e)
+
+[认证流程](https://note.youdao.com/yws/res/31910/WEBRESOURCEfb106276cac6013c984cd1ba319baf95)
+
 1、扩展了Django中现有的类，如RequestFactory类
 
 # 通用视图
