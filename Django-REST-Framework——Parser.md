@@ -16,3 +16,11 @@ parser_classes = (FileUploadParser,)
 [FileUploadParser](https://note.youdao.com/yws/res/31931/WEBRESOURCEe893386782fac1b3c8d4b200962d8efd)
 
 [自定义解析器](https://note.youdao.com/yws/res/31933/WEBRESOURCE38a3a9ef82979c055ba0a495aa173d16)
+
+# Renderer
+没有设置的情况:
+1、提示没有renderer
+
+Render设置为JSONRenderer后创建数据成功的显示方式:
+
+[jsonrender](https://note.youdao.com/yws/res/31935/WEBRESOURCE43e5ebbd8758de72648ea64c2cbc86e1)
