@@ -19,6 +19,31 @@ Django-rest-knox库提供的模型和视图以一种更安全、更可扩展的�
 它提供每个客户端令牌，并在提供其他身份验证(通常是基本身份验证)时生成它们，以便删除令牌(提供服务器强制退出)和删除所有令牌(注销用户登录的所有客户端)。
 
 
+Knox中的设置与rest框架设置的处理方式类似,所有设置都在“REST_KNOX”设置中命名空间。
+
+```
+Example settings.py
+
+#...snip...
+# These are the default values if none are set
+from datetime import timedelta
+REST_KNOX = {
+  'SECURE_HASH_ALGORITHM': 'cryptography.hazmat.primitives.hashes.SHA512',
+  'AUTH_TOKEN_CHARACTER_LENGTH': 64,
+  'TOKEN_TTL': timedelta(hours=10),
+  'USER_SERIALIZER': 'knox.serializers.UserSerializer',
+}
+#...snip...
+
+base.py:qodcore
+# ############ REST KNOX ########################
+REST_KNOX = {
+    'SECURE_HASH_ALGORITHM': 'cryptography.hazmat.primitives.hashes.SHA512',
+    'AUTH_TOKEN_CHARACTER_LENGTH': 64,
+    'USER_SERIALIZER': 'knox.serializers.UserSerializer'
+}
+```
+
 1、扩展了Django中现有的类，如RequestFactory类
 
 # 通用视图
