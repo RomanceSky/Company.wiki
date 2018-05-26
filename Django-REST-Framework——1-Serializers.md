@@ -33,3 +33,7 @@ create()和update()方法定义 在**调用serializer.save()**时如何创建或
 一组自动确定的字段。
 
 create() and update() 方法的简单默认实现。
+
+Writing regular Django views using our Serializer
+使用新的Serializer类编写一些API视图。目前，我们不会使用REST框架的其他特性，我们只会将视图写入常规Django视图
+
