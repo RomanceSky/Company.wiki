@@ -1,6 +1,6 @@
 1-Serializers
 
-[Serializers](https://note.youdao.com/yws/res/31962/WEBRESOURCEf7adb3c87968bab879c97fb6e98d2e60)
+[Serializers](https://note.you[图](https://note.youdao.com/yws/res/31977/WEBRESOURCE598b837b1dda9b6bc3a9879fa1d37e0b)dao.com/yws/res/31962/WEBRESOURCEf7adb3c87968bab879c97fb6e98d2e60)
 
 serializer类的第一部分定义了被序列化/反序列化的字段。
 
@@ -17,3 +17,19 @@ create()和update()方法定义 在**调用serializer.save()**时如何创建或
 [图片](https://note.youdao.com/yws/res/31973/WEBRESOURCE35ba0d115770f0c86bbcb205316e7c1d)
 
 [图片](https://note.youdao.com/yws/res/31974/WEBRESOURCEa74a197ed70f3d0e003d92140a61947d)
+
+使用ModelSerializers
+
+序列化QuerySet
+
+[图](https://note.youdao.com/yws/res/31977/WEBRESOURCE598b837b1dda9b6bc3a9879fa1d37e0b)
+
+[图](https://note.youdao.com/yws/res/31978/WEBRESOURCEbbe0eddb9344190fd9422f1dff53fba6)、、
+
+使用ModelSerializer类重构我们的序列化器
+
+重要的是要记住，ModelSerializer类没有做任何特别不可思议的事情，它们只是创建序列化类的快捷方式:
+
+一组自动确定的字段。
+
+create() and update() 方法的简单默认实现。
