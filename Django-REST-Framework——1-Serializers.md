@@ -1,0 +1,19 @@
+1-Serializers
+
+[Serializers](https://note.youdao.com/yws/res/31962/WEBRESOURCEf7adb3c87968bab879c97fb6e98d2e60)
+
+serializer类的第一部分定义了被序列化/反序列化的字段。
+
+create()和update()方法定义 在**调用serializer.save()**时如何创建或修改完整的实例。
+
+使用序列化器
+
+[使用序列化器](https://note.youdao.com/yws/res/31965/WEBRESOURCE81523c9b6e6a1538f447e1fad09ed948)
+
+[图](https://note.youdao.com/yws/res/31970/WEBRESOURCE767719c34325583460cf25c03de1255c)
+
+反序列化
+
+[图片](https://note.youdao.com/yws/res/31973/WEBRESOURCE35ba0d115770f0c86bbcb205316e7c1d)
+
+[图片](https://note.youdao.com/yws/res/31974/WEBRESOURCEa74a197ed70f3d0e003d92140a61947d)
