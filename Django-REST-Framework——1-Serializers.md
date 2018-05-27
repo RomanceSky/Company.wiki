@@ -39,3 +39,15 @@ create() and update() 方法的简单默认实现。
 Writing regular Django views using our Serializer
 使用新的Serializer类编写一些API视图。目前，我们不会使用REST框架的其他特性，我们只会将视图写入常规Django视图
 
+问题
+```
+TypeError: 'Group' object is not iterable
+    groups = serializers.PrimaryKeyRelatedField(many=True, read_only=True)
+改为
+    groups = serializers.PrimaryKeyRelatedField(read_only=True)
+
+[解释](https://q1mi.github.io/Django-REST-framework-documentation/api-guide/serializers_zh/)
+类似的，如果嵌套的关联字段可以接收一个列表，那么应该将many=True标志传递给嵌套的序列化器。
+
+
+
