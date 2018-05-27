@@ -10,6 +10,7 @@ APIView
 (AttributeError: type object 'UserViewSet' has no attribute 'get_extra_actions')
 def get_object(self, pk):
         try:
+[Marking extra actions for routing](http://www.django-rest-framework.org/api-guide/viewsets/#marking-extra-actions-for-routing)
         
 这个方法应该是在3.0中被移除了
 
