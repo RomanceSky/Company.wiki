@@ -46,8 +46,7 @@ TypeError: 'Group' object is not iterable
 改为
     groups = serializers.PrimaryKeyRelatedField(read_only=True)
 
-[解释](https://q1mi.github.io/Django-REST-framework-documentation/api-guide/serializers_zh/)
 类似的，如果嵌套的关联字段可以接收一个列表，那么应该将many=True标志传递给嵌套的序列化器。
-
-
+```
+[answer](https://q1mi.github.io/Django-REST-framework-documentation/api-guide/serializers_zh/)
 
