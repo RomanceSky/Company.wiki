@@ -50,3 +50,24 @@ TypeError: 'Group' object is not iterable
 ```
 [answer](https://q1mi.github.io/Django-REST-framework-documentation/api-guide/serializers_zh/)
 
+```
+这一切应该让人感到非常熟悉——与使用常规的Django视图并没有太大的区别。
+
+请注意，我们不再显式地将请求或响应绑定到给定的内容类型。
+
+request.data可以处理传入的json请求，但它也可以处理其他格式。
+
+类似地，我们使用数据返回响应对象，但允许REST框架将响应呈现为我们的正确内容类型。
+```
+
+[格式后缀](https://note.youdao.com/yws/res/31986/WEBRESOURCE3e0b071eb9416640cb0464ccf002067d)
+
+ModelSerializer
+```
+queryset = Group.objects.all()
+serializer_class = GroupSerializer
+是必须的
+```
+APIView
+
+serializer = 中的serializer是指（如果不明确指定的话）
