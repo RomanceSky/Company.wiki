@@ -32,8 +32,29 @@ Tutorial 3: Class-based Views
 
 基类提供了核心功能，而mixin类提供了.list()和.create()操作。然后我们显式地将get和post方法绑定到相应的操作。简单到目前为止。
 
+[图](https://note.youdao.com/yws/res/32005/WEBRESOURCE5c013a28a732333f9bf2e1054ce57e69)
+
+AttributeError: type object 'UserViewSet' has no attribute 'get_extra_actions'
+
+非常相似。我们再次使用GenericAPIView类来提供核心功能，并添加mixin以提供.retrieve()、.update()和.destroy()操作。
+
+```
+使用mixin类，我们重写了视图，使用的代码比以前稍微少一些，但是我们可以更进一步。REST框架提供了一组已经混合的通用视图，我们可以使用它来减少视图。py模块甚至更多。
+from snippets.models import Snippet
+from snippets.serializers import SnippetSerializer
+from rest_framework import generics
 
 
+class SnippetList(generics.ListCreateAPIView):
+    queryset = Snippet.objects.all()
+    serializer_class = SnippetSerializer
+
+
+class SnippetDetail(generics.RetrieveUpdateDestroyAPIView):
+    queryset = Snippet.objects.all()
+    serializer_class = SnippetSerializer
+
+```
 
 
 
