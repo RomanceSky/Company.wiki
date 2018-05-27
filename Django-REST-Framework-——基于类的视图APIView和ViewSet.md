@@ -14,6 +14,8 @@ def get_object(self, pk):
         
 这个方法应该是在3.0中被移除了
 
+Topice:ViewSets
+
 # ViewSet
 
 让我们定义一个简单的viewset，它可以用于列表或检索系统中的所有用户
