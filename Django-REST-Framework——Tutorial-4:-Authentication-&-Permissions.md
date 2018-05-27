@@ -94,3 +94,47 @@ source参数控制用于填充字段的属性，并且可以指向序列化实�
 
 我们添加的字段是无类型ReadOnlyField类，与其他类型的字段相比，如CharField、BooleanField等…未类型化的ReadOnlyField始终是只读的，并将用于序列化的表示，但是当它们被反序列化时，将不会用于更新模型实例。我们还可以在这里使用CharField(read_only=True)。
 
+Adding required permissions to views
+现在，代码片段与用户相关联，我们希望确保只有经过身份验证的用户能够创建、更新和删除代码片段。
+
+REST框架包含许多权限类，我们可以使用这些类来限制谁可以访问给定的视图。
+在这种情况下，我们要查找的是IsAuthenticatedOrReadOnly，
+
+它将确保经过身份验证的请求获得读写访问，
+
+而未经身份验证的请求将获得只读访问。
+
+首先在views模块中添加以下导入。
+```
+from rest_framework import permissions
+permission_classes = (permissions.IsAuthenticatedOrReadOnly,)
+
+```
+
+Adding login to the Browsable API
+如果您现在打开浏览器并导航到browsable API，您将发现您不再能够创建新的代码片段。
+为了做到这一点，我们需要能够以用户身份登录。
+
+我们可以通过在我们的项目级别的url中编辑URLconf，为可浏览的API添加一个登录视图。py文件。
+
+在文件的顶部添加以下导入:
+from django.conf.urls import include
+并且，在文件的最后，添加一个模式，以包含可浏览的API的登录和注销视图。
+urlpatterns += [
+    url(r'^api-auth/', include('rest_framework.urls')),
+]
+r^ api-auth /”模式实际上可以使用任何你想要的URL。
+现在，如果你再次打开浏览器并刷新页面，你会看到页面右上角的“Login”链接。如果您以先前创建的用户之一的身份登录，那么您将能够再次创建代码片段。
+
+一旦您创建了一些代码片段，导航到“/users/”端点，并注意到该表示包含了与每个用户相关的代码片段id列表，在每个用户的“snippet”字段中。
+
+Object level permissions
+创建自定义的权限
+实际上，我们希望所有代码片段都能被任何人看到，但也要**确保只有创建了代码片段的用户才能够更新或删除它。**
+
+要做到这一点，我们需要创建一个自定义权限。
+
+在片段应用程序中，创建一个新的文件permissions.py。
+
+
+
