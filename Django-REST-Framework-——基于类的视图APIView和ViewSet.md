@@ -8,6 +8,10 @@ APIView
 问题
 
 (AttributeError: type object 'UserViewSet' has no attribute 'get_extra_actions')
+def get_object(self, pk):
+        try:
+        
+这个方法应该是在3.0中被移除了
 
 ViewSet
 
