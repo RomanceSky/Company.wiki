@@ -14,6 +14,29 @@ def get_object(self, pk):
         
 这个方法应该是在3.0中被移除了
 
+Tutorial 3: Class-based Views
+
+[图](https://note.youdao.com/yws/res/32001/WEBRESOURCEca7d5e9acc0888b6a8109ea3abeda600)
+
+[图](https://note.youdao.com/yws/res/32003/WEBRESOURCEa891a9794cb86d8ade5dda56e4b0f49c)
+
+
+使用mixin
+使用基于类的视图的最大好处之一是，它允许我们轻松地编写可重用的行为片段。
+
+到目前为止，我们所使用的创建/检索/更新/删除操作与我们创建的任何模型支持的API视图都非常相似。这些常见的行为是在REST框架的mixin类中实现的。
+
+让我们看看如何通过使用mixin类来编写视图。这是我们的views.py模块。
+
+我们会花点时间来看看这里到底发生了什么。我们使用GenericAPIView构建视图，并添加ListModelMixin和CreateModelMixin。
+
+基类提供了核心功能，而mixin类提供了.list()和.create()操作。然后我们显式地将get和post方法绑定到相应的操作。简单到目前为止。
+
+
+
+
+
+
 Topice:ViewSets
 
 # ViewSet
