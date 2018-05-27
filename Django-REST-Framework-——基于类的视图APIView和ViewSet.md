@@ -54,6 +54,52 @@ class UserViewSet(viewsets.ModelViewSet):
 这两种情况都需要权衡
 使用常规视图和URL confs更加明确，并给予您更多的控制。
 如果您想要快速地启动和运行，或者当您有一个大型的API，并且想要始终执行一致的URL配置时，ViewSets是很有帮助的。
+
+演示标准的空视图集。
+将由路由器类处理的操作。
+
+如果您正在使用格式后缀，请确保也包括。
+每个动作的“format=None”关键字参数。
+class UserViewSet(viewsets.ViewSet):
+    """
+    Example empty viewset demonstrating the standard
+    actions that will be handled by a router class.
+
+    If you're using format suffixes, make sure to also include
+    the `format=None` keyword argument for each action.
+    """
+
+    def list(self, request):
+        pass
+
+    def create(self, request):
+        pass
+
+    def retrieve(self, request, pk=None):
+        pass
+
+    def update(self, request, pk=None):
+        pass
+
+    def partial_update(self, request, pk=None):
+        pass
+
+    def destroy(self, request, pk=None):
+        pass
 ```
 
+内省ViewSet行动Introspecting ViewSet actions
+在调度期间，当前 action 的名称可以通过 .action 属性获得。您可以检查 .action 以根据当前 action 调整行为。
+
+例如，您可以将权限限制为只有 admin 才能访问 list 以外的其他 action【参考掘金】
+实例
+实例化并返回此视图所需的权限列表
+
+问题:
+UnboundLocalError: local variable 'permission_classes' referenced before assignment
+
+
+【装饰器补充】
+装饰器可以只为路由视图设置额外的参数。
+http://guangyao.xyz/blog/post/admin/django-rest-framework%E7%BF%BB%E8%AF%91-ViewSets
 
