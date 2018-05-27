@@ -123,9 +123,16 @@ decorator还可以额外获取为路由视图设置的额外参数。例如:
    @action(methods=['post', 'delete'], detail=True)
     def unset_password(self, request, pk=None):
        ...
-The two new actions will then be available at the urls ^users/{pk}/set_password/$ and ^users/{pk}/unset_password/$
+The two new actions will then be available at the urls 
+
+^users/{pk}/set_password/$ 
+
+and 
+
+^users/{pk}/unset_password/$
 
 To view all extra actions, call the ****.get_extra_actions() ****method.
  ```
+**Reversing action URLs**
 
 
