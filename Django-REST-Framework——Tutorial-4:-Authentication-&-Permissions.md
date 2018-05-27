@@ -61,6 +61,26 @@ class MyUsersSerializer(serializers.HyperlinkedModelSerializer):
         model = MyUsers
         fields = ('id', 'name', 'email', 'url', 'groups')
 
+views.py中
+增加
+    def perform_create(self, serializer):
+        serializer.save(owner=self.request.user)
+class UserViewSet(viewsets.ModelViewSet):
+
+    # A viewset that provides the standard actions
+
+    queryset = MyUsers.objects.all()
+    serializer_class = MyUsersSerializer
+
+    def get(self, request, *args, **kwargs):
+        return self.list(request, *args, **kwargs)
+
+    def post(self, request, *args, **kwargs):
+        return self.create(request, *args, **kwargs)
+
+    def perform_create(self, serializer):
+        serializer.save(owner=self.request.user)
+
 ```
 [结果图](https://note.youdao.com/yws/res/32009/WEBRESOURCE2f193bd75be189df59cc6b2e4182f982)
 
