@@ -99,7 +99,23 @@ class UserViewSet(viewsets.ViewSet):
 问题:
 UnboundLocalError: local variable 'permission_classes' referenced before assignment
 
+Marking extra actions for routing
 
+```
+为路由标记额外的操作。
+
+如果您有可以路由的特别方法，您可以将它们标记为@action decorator。与常规操作一样，可以为对象列表或单个实例指定额外的操作。为了表示这一点，将详细参数设置为True或False。路由器将相应地配置它的URL模式。例如，DefaultRouter将配置细节操作以在其URL模式中包含pk。
+
+额外行动的一个更完整的例子:
+```
+A more complete example of extra actions:
+
+
+get_object()【掘金】[掘金](https://juejin.im/post/5a66fc64f265da3e4e25c6e7)
+# 一般访问的url都为/obj/id/这种新式
+
+# get_object()可以获取到这个id的对象
+    	
 【装饰器补充】
 装饰器可以只为路由视图设置额外的参数。
 http://guangyao.xyz/blog/post/admin/django-rest-framework%E7%BF%BB%E8%AF%91-ViewSets
