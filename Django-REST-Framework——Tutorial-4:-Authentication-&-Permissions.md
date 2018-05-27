@@ -1,5 +1,7 @@
 认证和权限
 [认证和权限](https://note.youdao.com/yws/res/32007/WEBRESOURCE7036e96f9e74c33553b782d0197aa612)
+图片[图片](https://note.youdao.com/yws/res/32011/WEBRESOURCEbeff7bfa740e152d28ee6f80ea0fb57b)
+
 ```
 def save(self, *args, **kwargs):
     """
@@ -135,6 +137,9 @@ Object level permissions
 要做到这一点，我们需要创建一个自定义权限。
 
 在片段应用程序中，创建一个新的文件permissions.py。
+[自定义权限图1](https://note.youdao.com/yws/res/32013/WEBRESOURCEe8e379573e2fd62080f67d6adab6c6c5)
 
+[自定义权限图2 ](https://note.youdao.com/yws/res/32015/WEBRESOURCE8bd60f3e544b0eb9250b07776aaa373e)
 
-
+Authenticating with the API
+[测试结果](https://note.youdao.com/yws/res/32017/WEBRESOURCE9a97db95376c013081ce2ef4c2e1e1f2)
