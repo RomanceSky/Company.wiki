@@ -42,25 +42,6 @@ class MyUsers(models.Model):
         related_name='groups',
         on_delete=models.CASCADE
     )
-通过    groups = serializers.ReadOnlyField(source='groups.name') 关联
-from rest_framework import serializers
-from rest_framework import status
-
-from accounts.models import MyUsers, Group
-
-class GroupSerializer(serializers.HyperlinkedModelSerializer):
-    class Meta:
-        model = Group
-        fields = ('id', 'url', 'name')
-
-class MyUsersSerializer(serializers.HyperlinkedModelSerializer):
-    # groups = serializers.PrimaryKeyRelatedField(read_only=True)
-    groups = serializers.ReadOnlyField(source='groups.name')
-
-    class Meta:
-        model = MyUsers
-        fields = ('id', 'name', 'email', 'url', 'groups')
-
 views.py中
 增加
     def perform_create(self, serializer):
@@ -80,7 +61,36 @@ class UserViewSet(viewsets.ModelViewSet):
 
     def perform_create(self, serializer):
         serializer.save(owner=self.request.user)
+我们的序列化器的create()方法现在将传递一个额外的“groups”字段，以及来自请求的验证数据。
+
+Updating our serializer
+
+通过    groups = serializers.ReadOnlyField(source='groups.name') 关联
+from rest_framework import serializers
+from rest_framework import status
+
+from accounts.models import MyUsers, Group
+
+class GroupSerializer(serializers.HyperlinkedModelSerializer):
+    class Meta:
+        model = Group
+        fields = ('id', 'url', 'name')
+
+class MyUsersSerializer(serializers.HyperlinkedModelSerializer):
+    # groups = serializers.PrimaryKeyRelatedField(read_only=True)
+    groups = serializers.ReadOnlyField(source='groups.name')
+
+    class Meta:
+        model = MyUsers
+        fields = ('id', 'name', 'email', 'url', 'groups')
 
 ```
 [结果图](https://note.youdao.com/yws/res/32009/WEBRESOURCE2f193bd75be189df59cc6b2e4182f982)
+
+Note: Make sure you also add 'group', to the list of fields in the inner Meta class.
+这个领域正在做一些非常有趣的事情。
+source参数控制用于填充字段的属性，并且可以指向序列化实例的任何属性。
+它还可以使用上面所示的点符号，在这种情况下，它将遍历给定的属性，就像使用Django的模板语言一样。
+
+我们添加的字段是无类型ReadOnlyField类，与其他类型的字段相比，如CharField、BooleanField等…未类型化的ReadOnlyField始终是只读的，并将用于序列化的表示，但是当它们被反序列化时，将不会用于更新模型实例。我们还可以在这里使用CharField(read_only=True)。
 
