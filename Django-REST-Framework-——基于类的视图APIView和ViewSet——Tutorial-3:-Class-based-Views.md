@@ -8,6 +8,15 @@ APIView
 问题
 
 (AttributeError: type object 'UserViewSet' has no attribute 'get_extra_actions')
+分析：
+路由错误
+```
+urls.py
+from accounts import views
+url(r'^snippets/(?P<pk>[0-9]+)/$', views.SnippetDetail.as_view()),
+```
+
+
 def get_object(self, pk):
         try:
 [Marking extra actions for routing](http://www.django-rest-framework.org/api-guide/viewsets/#marking-extra-actions-for-routing)
