@@ -89,6 +89,45 @@ class MyUsersSerializer(serializers.HyperlinkedModelSerializer):
 ```
 [结果图](https://note.youdao.com/yws/res/32009/WEBRESOURCE2f193bd75be189df59cc6b2e4182f982)
 
+关联
+代码
+```
+models.py:
+
+class MyUsers(models.Model):
+    groups = models.ForeignKey(
+        'Group',
+        null=False,
+        blank=False,
+        related_name='myusers',
+        on_delete=models.CASCADE
+    )
+serializers.py:
+from rest_framework import serializers
+from rest_framework import status
+
+from accounts.models import MyUsers, Group
+
+class GroupSerializer(serializers.HyperlinkedModelSerializer):
+    class Meta:
+        model = Group
+        fields = ('id', 'url', 'name')
+
+class MyUsersSerializer(serializers.HyperlinkedModelSerializer):
+    # myusers = serializers.PrimaryKeyRelatedField(read_only=True)
+    myusers = serializers.StringRelatedField(source='groups.name')
+    # highlight = serializers.HyperlinkedIdentityField(view_name='accounts:myusers', format='html'
+    groups = serializers.PrimaryKeyRelatedField(
+        queryset=Group.objects.all()
+    )
+
+    class Meta:
+        model = MyUsers
+        fields = ('id', 'name', 'email', 'url', 'groups', 'myusers')
+
+```
+最终效果图[图片](https://note.youdao.com/yws/res/32033/WEBRESOURCE748bea7c109461789ecac986db4ed9ae)
+
 Note: Make sure you also add 'group', to the list of fields in the inner Meta class.
 这个领域正在做一些非常有趣的事情。
 source参数控制用于填充字段的属性，并且可以指向序列化实例的任何属性。
