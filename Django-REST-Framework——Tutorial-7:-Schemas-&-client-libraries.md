@@ -135,4 +135,17 @@ Vary: Accept
                     },
                     {...
 ```
+Using a command line client
+
+[使用客户端显示结果](https://note.youdao.com/yws/res/32027/WEBRESOURCE55a999bce1a014665a63969b5362260f)
+
+
+我们还没有进行身份验证，所以现在我们只能看到只读端点，这与我们如何设置API的权限是一致的。
+
+让我们尝试使用命令行客户端列出现有的MyUsers片段:
+
+(Desginenv) charolimdeMacBook-Air:Floral charolim$ coreapi action accounts list
+{
+    "MyUsers": "http://127.0.0.1:8000/api/v1/accounts/myusers/1/highlight/"
+}
 
