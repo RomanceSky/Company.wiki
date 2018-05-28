@@ -47,6 +47,18 @@ class UsersViewSet(viewsets.ModelViewSet):
 
 缺省情况下，自定义操作的url依赖于方法名本身。如果您想要更改url的构造方式，可以将url_path包含为decorator关键字参数。
 
+Binding ViewSets to URLs explicitly
+
+当我们定义URLConf时，处理程序方法只绑定到操作。为了查看引擎盖下发生了什么，让我们首先从我们的视图中显式地创建一组视图。
+
+在片段/ url。py文件将ViewSet类绑定到一组具体视图中。
+
+In the snippets/urls.py file we bind our ViewSet classes into a set of concrete views.
+
+
+注意我们如何从每个ViewSet类创建多个视图，通过将http方法绑定到每个视图所需的操作。
+
+现在我们将资源绑定到具体视图中，我们可以像往常一样使用URL conf注册视图。
 
 对于@action装饰器的解释——ViewSets章节
 ```
