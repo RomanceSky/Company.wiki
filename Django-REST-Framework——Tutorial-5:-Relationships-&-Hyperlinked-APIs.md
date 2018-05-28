@@ -143,3 +143,10 @@ class GroupViewSet(viewsets.ModelViewSet):
         serialize.save()
 
 ```
+访问http://127.0.0.1:8000/api/v1/accounts/
+响应的结果：
+{
+    "MyUsers": "http://127.0.0.1:8000/api/v1/accounts/users/"
+}
+
+[图](https://note.youdao.com/yws/res/32021/WEBRESOURCEca5ee0400d0e245c2d5fab2a2d459563)
