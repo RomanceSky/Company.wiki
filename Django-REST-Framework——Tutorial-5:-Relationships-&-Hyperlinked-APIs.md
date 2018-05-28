@@ -134,6 +134,14 @@ class UserViewSet(viewsets.ModelViewSet):
     serializer_class = MyUsersSerializer
 
 
+class MyUsersHighlight(generics.GenericAPIView):
+    queryset = MyUsers.objects.all()
+    renderer_classes = (renderers.StaticHTMLRenderer,)
+
+    def get(self, request, *args, **kwargs):
+        myusers = self.get_object()
+        print(myusers)
+        return Response(myusers.highligted)
 
 class GroupViewSet(viewsets.ModelViewSet):
     queryset = Group.objects.all()
@@ -145,8 +153,58 @@ class GroupViewSet(viewsets.ModelViewSet):
 ```
 访问http://127.0.0.1:8000/api/v1/accounts/
 响应的结果：
+```
 {
     "MyUsers": "http://127.0.0.1:8000/api/v1/accounts/users/"
 }
-
+```
 [图](https://note.youdao.com/yws/res/32021/WEBRESOURCEca5ee0400d0e245c2d5fab2a2d459563)
+
+访问http://127.0.0.1:8000/api/v1/accounts/users/的结果
+```
+[
+    {
+        "id": 5,
+        "name": "jun",
+        "email": "1171029921@qq.com",
+        "url": "http://www.baidu.com",
+        "groups": "第一个群组"
+    },
+    {
+        "id": 6,
+        "name": "12",
+        "email": "1212112@qq.com",
+        "url": "http://www.baidu.com",
+        "groups": "第一个群组"
+    }
+]
+```
+如果是要反向获取MyUsersHighlight的url
+```
+urls.py:
+    url(r'^myusers/(?P<pk>[0-9]+)/highlight/$', views.MyUsersHighlight.as_view(), name='myusers'),
+
+```
+则下面的方法改为
+```
+        'MyUsers': reverse('accounts:myusers', args=(1,),request=request, format=format),
+注意：无论什么视图，只要有namespace，就一定要在reverse的时候写成namespace:xxxx(xx可以是urlname或者basename-list，根据视图类型确定，如果需要参数可以给个参数args=(1,))
+```
+```
+
+@api_view(['GET'])
+def api_root(request, format=None):
+    return Response({
+        'MyUsers': reverse('accounts:myusers', args=(1,),request=request, format=format),
+        # 'Group': reverse('')
+    })
+
+```
+测试结果访问http://127.0.0.1:8000/api/v1/accounts/
+```
+{
+    "MyUsers": "http://127.0.0.1:8000/api/v1/accounts/myusers/1/highlight/"
+}
+```
+[图](https://note.youdao.com/yws/res/32023/WEBRESOURCE33f2dc7e722d69b02af974d72ca3ea04)
+
