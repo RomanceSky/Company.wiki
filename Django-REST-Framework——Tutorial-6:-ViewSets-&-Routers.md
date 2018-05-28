@@ -67,3 +67,9 @@ decorator还可以额外获取为路由视图设置的额外参数。例如:
 为路由标记额外的操作。
 如果您有可以路由的特别方法，您可以将它们标记为@action decorator。与常规操作一样，可以为对象列表或单个实例指定额外的操作。为了表示这一点，将详细参数设置为True或False。路由器将相应地配置它的URL模式。例如，DefaultRouter将配置细节操作以在其URL模式中包含pk。
 ```
+
+没有掌握的
+
+http://www.atjiang.com/django-rest-tut5-relationships-and-hyperlinked-apis/
+
+Binding ViewSets to URLs explicitly
