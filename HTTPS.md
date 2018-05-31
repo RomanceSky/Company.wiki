@@ -14,3 +14,6 @@ http://www.ruanyifeng.com/blog/2014/05/restful_api.html
 https://www.tangshuang.net/1727.html
 
 http://www.cnblogs.com/moonz-wu/p/4211626.html
+
+[REST接口设计规范总结](http://www.maogx.win/posts/3/)
+
