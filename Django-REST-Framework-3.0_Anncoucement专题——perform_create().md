@@ -43,6 +43,91 @@ REST framework 2.x支持 writable nested serialization, but the behavior was com
 ```
 Request objects
 
+The .data and .query_params properties.
+
+request.query_params 和 request.data
+如：
+`
+ExampleSerializer(data=request.data)
+# 可以在一个参数中将所有请求数据传递给序列化器类:
+`
+
+Serializers
+
+
+单步对象创建
+
+之前的序列化器使用了两步对象创建，如下所示:
+
+1、验证数据将创建一个对象实例，这个实例可以作为serializer.object来使用。
+
+2、然后调用serializer.save()将对象实例保存到数据库中。
+
+这种风格与ModelForm类在Django中如何工作是一致的，但是由于以下原因而出现问题:
+
+有些数据**(如多对多关系)**在保存后才能添加到对象实例中。
+
+这种类型的数据需要隐藏在对象实例的某个undocumented状态中，或者作为序列化器实例的状态保存，以便在调用.save()时使用。
+
+**直接实例化模型实例意味着不能使用模型管理器类来创建实例，例如ExampleModel.objects.create(…)。**
+
+管理器类是执行业务逻辑和应用程序级数据约束的优秀层。
+
+这两个步骤使反序列化逻辑的位置变得不清楚。
+
+例如，在创建对象或保存对象期间，是否应该向实例添加诸如当前用户之类的额外属性?
+
+我们现在使用单步对象创建，如下所示:
+
+1、对数据进行验证，可以将清理后的数据作为serializer.validated_data提供。
+
+2、调用serializer.save()然后保存并返回新的对象实例。
+
+下面将进一步详细介绍由此产生的API更改。
+
+**The .create() and .update() methods.**
+
+现在删除了.restore_object()方法，取而代之的是有两个独立的方法:**.create()和.update()**。
+
+这些方法与前面的.restore_object()稍有不同。
+
+**在使用.create()和.update()方法时，应该同时创建和保存对象实例。**
+
+与之前的.restore_object()行为形成了对比，该行为会实例化对象，但不会保存它。
+
+这些方法还替换了可选的.save_object()方法，该方法不再存在。
+
+本教程中的以下示例以前使用restore_object()处理创建和更新对象实例的方法，使用.create()和.update()这将被分成两个独立的方法。
+
+注意，这些方法应该返回新创建的对象实例。
+
+https://juejin.im/entry/57bd4e6fa633bd005d482ed1
+实例：
+```
+POST 接口调用的方法是create
+
+图[1](https://note.youdao.com/yws/res/32199/WEBRESOURCE5111150e9b54305e037dedf1a07a8147)
+
+图[2](https://note.youdao.com/yws/res/32201/WEBRESOURCEa6c66f720d353fa728d8b9314c4970dd)
+
+PUTACH更新单条数据
+PUT批量更新
+
+class GroupSerializer(serializers.HyperlinkedModelSerializer):
+    class Meta:
+        model = Group
+        fields = ('url', 'name')
+
+    def update(self, instance, validate_data):
+        instance.url = validated_data.get('url', instance.url)
+        # instance.name = validated_data.get('name', instance.name)
+        instance.save()
+        return instance
+
+    def create(self, validated_data):
+        return Group.objects.create(**validated_data)
+
+```
 
 
 [专题](http://www.django-rest-framework.org/topics/3.0-announcement/#changes-to-prepost-save-hooks)
