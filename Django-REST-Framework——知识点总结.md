@@ -121,3 +121,5 @@ class QiNiuField(serializers.Field):
 
 
 ```
+
+实例上设置额外的属性但是使用validated_data则不可以，只能以关键字参数的形式传递给.save()方法http://www.django-rest-framework.org/topics/3.0-announcement/#serializers
