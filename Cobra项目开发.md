@@ -11,7 +11,7 @@ $ pyenv virtualenv 3.6.5 cobraenv
 $ pyenv version
 3.4.3 (set by /home/yyuu/.pyenv/version)
 $ pyenv virtualenv venv34irtualenv venv34
-
+图片[图片](https://note.youdao.com/yws/res/32311/WEBRESOURCEd178bb11c18fc562f3fc4fad0410780f)
 List existing virtualenvs
 pyenv virtualenvs shows you the list of existing virtualenvs and conda environments.
 
