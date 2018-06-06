@@ -64,3 +64,20 @@ pos:
 我们需要区分店铺id(pos机)
 
 了解api的数据结构设计，request, response——到实现——一种开发模式
+
+Create the campaign by dimensions:
+
+- campaign type: x% discount / buy x get y free / cash voucher / product voucher (with size)
+- datetime filter: from datetime X to datetime Y / every X
+- product filter: the list of  products
+- outlet filter: the list of outlet(s)
+- membership filter:  membership level
+- member filter: age range, sex, company
+按规模制作活动:
+
+-活动类型:x% 折扣/购买x免费 /现金券 /产品券(附大小)
+- datetime filter:从datetime X到datetime Y / every X
+-产品过滤器:产品清单
+-出口过滤器:出口列表
+-会员过滤:会员级别。
+-成员筛选:年龄范围、性别、公司
